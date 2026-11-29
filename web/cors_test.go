@@ -3,6 +3,7 @@ package web
 import (
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
 
@@ -19,6 +20,11 @@ func TestCORSAnswersPreflightForAllowedOrigin(t *testing.T) {
 		header.Get("Access-Control-Allow-Origin") != "https://example.github.io" ||
 		header.Get("Access-Control-Allow-Headers") != allowedHeaders {
 		t.Fatalf("preflight не разрешён: %d %v", recorder.Code, header)
+	}
+
+	if !strings.Contains(header.Get("Access-Control-Allow-Headers"), "Authorization") ||
+		!strings.Contains(header.Get("Access-Control-Allow-Methods"), "POST") {
+		t.Fatalf("вход шлёт POST с заголовком Authorization: %v", header)
 	}
 }
 

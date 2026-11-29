@@ -1,7 +1,8 @@
 package web
 
 const (
-	allowedMethods  = "GET, PUT, DELETE, OPTIONS"
-	allowedHeaders  = "Content-Type, X-Client-Id"
+	allowedMethods  = "GET, POST, PUT, DELETE, OPTIONS"
+	allowedHeaders  = "Content-Type, Authorization"
 	preflightMaxAge = "86400"
+	maxBodyBytes    = 4096
 )

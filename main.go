@@ -8,6 +8,7 @@ import (
 
 	"github.com/wildbober228/it-sinyak-homework_1_backend/favorites"
 	"github.com/wildbober228/it-sinyak-homework_1_backend/health"
+	"github.com/wildbober228/it-sinyak-homework_1_backend/session"
 	"github.com/wildbober228/it-sinyak-homework_1_backend/shows"
 	"github.com/wildbober228/it-sinyak-homework_1_backend/web"
 )
@@ -16,7 +17,8 @@ func main() {
 	mux := http.NewServeMux()
 	health.Register(mux)
 	shows.Register(mux)
-	favorites.Register(mux)
+	session.Register(mux)
+	favorites.Register(mux, session.CurrentUser)
 
 	origins := strings.Split(envOr("ALLOWED_ORIGINS", defaultOrigins), ",")
 	server := &http.Server{

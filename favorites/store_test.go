@@ -28,7 +28,7 @@ func TestStoreListsNewestFirstWithoutDuplicates(t *testing.T) {
 	}
 }
 
-func TestStoreKeepsClientsApart(t *testing.T) {
+func TestStoreKeepsUsersApart(t *testing.T) {
 	favorites := newFavoritesStore()
 
 	favorites.add("alice", tvmaze.Show{ID: 1})
@@ -36,14 +36,14 @@ func TestStoreKeepsClientsApart(t *testing.T) {
 	favorites.remove("bob", []int{2, 3})
 
 	if got := ids(favorites.list("alice")); len(got) != 1 || got[0] != 1 {
-		t.Fatalf("у каждого браузера своё избранное: %v", got)
+		t.Fatalf("у каждого пользователя своё избранное: %v", got)
 	}
 
 	if got := favorites.list("bob"); len(got) != 0 || got == nil {
 		t.Fatalf("после удаления — пустой список, а не null: %v", got)
 	}
 
-	if _, ok := favorites.clients["bob"]; ok {
-		t.Fatal("клиент без избранного не занимает память")
+	if _, ok := favorites.users["bob"]; ok {
+		t.Fatal("пользователь без избранного не занимает память")
 	}
 }

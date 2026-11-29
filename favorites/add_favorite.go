@@ -10,17 +10,17 @@ func addFavorite(
 	ctx context.Context,
 	favorites favoritesAdder,
 	loadShow showLoader,
-	clientID string,
+	email string,
 	showID int,
 ) ([]tvmaze.Show, error) {
-	if !favorites.has(clientID, showID) {
+	if !favorites.has(email, showID) {
 		show, err := loadShow(ctx, showID)
 		if err != nil {
 			return nil, err
 		}
 
-		favorites.add(clientID, show)
+		favorites.add(email, show)
 	}
 
-	return favorites.list(clientID), nil
+	return favorites.list(email), nil
 }

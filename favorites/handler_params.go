@@ -2,25 +2,11 @@ package favorites
 
 import (
 	"fmt"
-	"net/http"
-	"regexp"
 	"strconv"
 	"strings"
 
 	"github.com/wildbober228/it-sinyak-homework_1_backend/web"
 )
-
-var clientIDPattern = regexp.MustCompile(clientIDFormat)
-
-func readClientID(r *http.Request) (string, error) {
-	clientID := r.Header.Get(clientIDHeader)
-
-	if !clientIDPattern.MatchString(clientID) {
-		return "", fmt.Errorf("%w: client id %q", web.ErrBadRequest, clientID)
-	}
-
-	return clientID, nil
-}
 
 func parseIDs(value string) ([]int, error) {
 	parts := strings.Split(value, ",")

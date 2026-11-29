@@ -2,6 +2,7 @@ package favorites
 
 import (
 	"context"
+	"net/http"
 
 	"github.com/wildbober228/it-sinyak-homework_1_backend/tvmaze"
 )
@@ -16,18 +17,22 @@ type favoritesList struct {
 }
 
 type favoritesLister interface {
-	list(clientID string) []tvmaze.Show
+	list(email string) []tvmaze.Show
 }
 
 type favoritesAdder interface {
 	favoritesLister
-	has(clientID string, showID int) bool
-	add(clientID string, show tvmaze.Show)
+	has(email string, showID int) bool
+	add(email string, show tvmaze.Show)
 }
 
 type favoritesRemover interface {
 	favoritesLister
-	remove(clientID string, showIDs []int)
+	remove(email string, showIDs []int)
 }
 
 type showLoader func(ctx context.Context, id int) (tvmaze.Show, error)
+
+type userFinder func(r *http.Request) (string, error)
+
+type userHandler func(w http.ResponseWriter, r *http.Request, email string)
