@@ -21,7 +21,7 @@ func handleList(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeList(w, listFavorites(clientID))
+	writeList(w, listFavorites(store, clientID))
 }
 
 func handleAdd(w http.ResponseWriter, r *http.Request) {
@@ -39,7 +39,7 @@ func handleAdd(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	shows, err := addFavorite(r.Context(), clientID, showID)
+	shows, err := addFavorite(r.Context(), store, tvmaze.GetShow, clientID, showID)
 	if err != nil {
 		web.WriteError(w, err)
 
@@ -64,7 +64,7 @@ func handleRemove(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeList(w, removeFavorites(clientID, showIDs))
+	writeList(w, removeFavorites(store, clientID, showIDs))
 }
 
 func writeList(w http.ResponseWriter, shows []tvmaze.Show) {

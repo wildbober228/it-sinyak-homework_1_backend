@@ -1,6 +1,10 @@
 package shows
 
-import "github.com/wildbober228/it-sinyak-homework_1_backend/tvmaze"
+import (
+	"context"
+
+	"github.com/wildbober228/it-sinyak-homework_1_backend/tvmaze"
+)
 
 type searchQuery struct {
 	Text  string
@@ -21,3 +25,5 @@ type showsPage struct {
 	Page      int           `json:"page"`
 	PageCount int           `json:"pageCount"`
 }
+
+type showSearcher func(ctx context.Context, query string) ([]tvmaze.Show, error)

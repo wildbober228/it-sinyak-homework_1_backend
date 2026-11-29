@@ -70,7 +70,7 @@ func TestFeatures(t *testing.T) {
 			case handlerFile.MatchString(name):
 				checkHandler(t, path, storeVars)
 			case !nonTaskFile.MatchString(name):
-				checkTask(t, path, module)
+				checkTask(t, path, module, storeVars)
 			}
 		}
 	}

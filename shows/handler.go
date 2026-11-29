@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strconv"
 
+	"github.com/wildbober228/it-sinyak-homework_1_backend/tvmaze"
 	"github.com/wildbober228/it-sinyak-homework_1_backend/web"
 )
 
@@ -24,7 +25,7 @@ func handleSearch(w http.ResponseWriter, r *http.Request) {
 
 	query := searchQuery{Text: params.Get("q"), Genre: params.Get("genre"), Page: page}
 
-	result, err := searchShows(r.Context(), query)
+	result, err := searchShows(r.Context(), tvmaze.SearchShows, query)
 	if err != nil {
 		web.WriteError(w, err)
 

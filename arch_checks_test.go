@@ -4,7 +4,6 @@ import (
 	"go/ast"
 	"go/token"
 	"path/filepath"
-	"strconv"
 	"strings"
 	"testing"
 )
@@ -27,15 +26,19 @@ func checkDeclarations(t *testing.T, path string, file *ast.File) {
 
 func checkHandler(t *testing.T, path string, storeVars map[string]bool) {
 	ast.Inspect(parse(t, path), func(node ast.Node) bool {
-		if ident, ok := node.(*ast.Ident); ok && storeVars[ident.Name] {
-			t.Errorf("%s: хендлер не трогает стор %s — вызови таску", path, ident.Name)
+		if name, ok := selectorBase(node); ok && storeVars[name] {
+			t.Errorf("%s: хендлер не вызывает методы стора %s — передай стор таске", path, name)
+		}
+
+		if callsPackage(node, externalAPI) {
+			t.Errorf("%s: хендлер не вызывает %s — передай функцию таске", path, externalAPI)
 		}
 
 		return true
 	})
 }
 
-func checkTask(t *testing.T, path, module string) {
+func checkTask(t *testing.T, path, module string, storeVars map[string]bool) {
 	file := parse(t, path)
 
 	for _, imported := range importPaths(file) {
@@ -50,43 +53,16 @@ func checkTask(t *testing.T, path, module string) {
 	if len(funcs) != 1 || !strings.EqualFold(funcs[0], want) {
 		t.Errorf("%s: в файле таски одна функция с именем файла, найдено %v", path, funcs)
 	}
-}
 
-func importPaths(file *ast.File) []string {
-	paths := make([]string, 0, len(file.Imports))
-
-	for _, spec := range file.Imports {
-		path, _ := strconv.Unquote(spec.Path.Value)
-		paths = append(paths, path)
-	}
-
-	return paths
-}
-
-func topLevelFuncs(file *ast.File) []string {
-	var names []string
-
-	for _, decl := range file.Decls {
-		if fn, ok := decl.(*ast.FuncDecl); ok && fn.Recv == nil {
-			names = append(names, fn.Name.Name)
+	ast.Inspect(file, func(node ast.Node) bool {
+		if ident, ok := node.(*ast.Ident); ok && storeVars[ident.Name] {
+			t.Errorf("%s: таска получает стор %s параметром, а не берёт сама", path, ident.Name)
 		}
-	}
 
-	return names
-}
-
-func topLevelVars(file *ast.File) []string {
-	var names []string
-
-	for _, decl := range file.Decls {
-		if gen, ok := decl.(*ast.GenDecl); ok && gen.Tok == token.VAR {
-			for _, spec := range gen.Specs {
-				for _, name := range spec.(*ast.ValueSpec).Names {
-					names = append(names, name.Name)
-				}
-			}
+		if callsPackage(node, externalAPI) {
+			t.Errorf("%s: таска получает функцию %s параметром, а не вызывает сама", path, externalAPI)
 		}
-	}
 
-	return names
+		return true
+	})
 }

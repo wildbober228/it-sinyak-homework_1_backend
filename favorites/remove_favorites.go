@@ -2,8 +2,8 @@ package favorites
 
 import "github.com/wildbober228/it-sinyak-homework_1_backend/tvmaze"
 
-func removeFavorites(clientID string, showIDs []int) []tvmaze.Show {
-	store.remove(clientID, showIDs)
+func removeFavorites(favorites favoritesRemover, clientID string, showIDs []int) []tvmaze.Show {
+	favorites.remove(clientID, showIDs)
 
-	return store.list(clientID)
+	return favorites.list(clientID)
 }
