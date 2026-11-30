@@ -14,7 +14,7 @@
 
 @ARCHITECTURE.md
 
-Поменял контракт API — обнови `../Homework_1/src/**/logic/api.ts` и таблицу в
+Поменял контракт API — обнови `../Homework_1/src/App/logic/api.ts` и таблицу в
 `ARCHITECTURE.md` в том же изменении. Новая таска получает стор и функции
 `tvmaze` параметрами (раздел 3 `ARCHITECTURE.md`), это проверяет `arch_test.go`.
 
